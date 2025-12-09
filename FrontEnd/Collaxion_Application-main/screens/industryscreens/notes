@@ -1,0 +1,44 @@
+ {/* MoU Status Overview */}
+        <View style={styles.mouOverview}>
+          <Text style={styles.sectionHeader}>MoU Status</Text>
+          <View style={styles.mouStatusGrid}>
+            <TouchableOpacity 
+              style={[styles.mouStatusCard, { backgroundColor: COLORS.success + '20' }]}
+              onPress={() => navigation.navigate("MoUs")}
+            >
+              <Text style={[styles.mouStatusNumber, { color: COLORS.success }]}>{mouStats.active}</Text>
+              <Text style={[styles.mouStatusLabel, { color: COLORS.success }]}>Active</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.mouStatusCard, { backgroundColor: COLORS.warning + '20' }]}
+              onPress={() => navigation.navigate("MoUs")}
+            >
+              <Text style={[styles.mouStatusNumber, { color: COLORS.warning }]}>{mouStats.draft}</Text>
+              <Text style={[styles.mouStatusLabel, { color: COLORS.warning }]}>Draft</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.mouStatusCard, { backgroundColor: COLORS.warning + '20' }]}
+              onPress={() => navigation.navigate("MoUs")}
+            >
+              <Text style={[styles.mouStatusNumber, { color: COLORS.warning }]}>{mouStats.expiring}</Text>
+              <Text style={[styles.mouStatusLabel, { color: COLORS.warning }]}>Expiring</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.mouStatusCard, { backgroundColor: COLORS.danger + '20' }]}
+              onPress={() => navigation.navigate("MoUs")}
+            >
+              <Text style={[styles.mouStatusNumber, { color: COLORS.danger }]}>{mouStats.expired}</Text>
+              <Text style={[styles.mouStatusLabel, { color: COLORS.danger }]}>Expired</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+
+
+//new mou icon
+         <TouchableOpacity style={styles.actionCard} onPress={() => navigation.navigate("CreateMoU")}>
+                    <View style={[styles.actionIcon, { backgroundColor: COLORS.accent }]}>
+                      <Ionicons name="add-circle" size={28} color={COLORS.primary} />
+                    </View>
+                    <Text style={styles.actionTitle}>New MoU</Text>
+                  </TouchableOpacity>
